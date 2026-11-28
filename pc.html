@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physique-Chimie — Première S1</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --physique: #38bdf8;
+      --chimie: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: var(--physique);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    header h1 {
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Onglets de filtrage */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active[data-filter="all"] {
+      border-color: var(--text);
+      background: #21262d;
+    }
+
+    .tab-btn.active[data-filter="physique"] {
+      border-color: var(--physique);
+      color: var(--physique);
+    }
+
+    .tab-btn.active[data-filter="chimie"] {
+      border-color: var(--chimie);
+      color: var(--chimie);
+    }
+
+    /* Cartes de chapitres */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge.physique {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--physique);
+    }
+
+    .badge.chimie {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--chimie);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .formula-box {
+      background: #0d1117;
+      border-left: 3px solid var(--physique);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-family: "Courier New", monospace;
+      font-size: 0.92rem;
+      margin-top: 0.75rem;
+      color: #c9d1d9;
+    }
+
+    .card[data-category="chimie"] .formula-box {
+      border-left-color: var(--chimie);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html">← Accueil</a>
+    <h1>Physique-Chimie 1S1</h1>
+    <a href="math.html">Maths →</a>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-filter="all">Tout</button>
+      <button class="tab-btn" data-filter="physique">Physique</button>
+      <button class="tab-btn" data-filter="chimie">Chimie</button>
+    </div>
+
+    <div class="grid" id="chapters-list">
+      <!-- PHYSIQUE -->
+      <article class="card" data-category="physique">
+        <span class="badge physique">Physique • Mécanique</span>
+        <h2>1. Travail et Puissance d'une force</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Travail d'une force constante lors d'un déplacement rectiligne et puissance moyenne / instantanée.
+        </p>
+        <div class="formula-box">
+          W(F) = F · AB · cos(α)<br />
+          W(P) = ± m · g · h<br />
+          P = W / Δt = F · v · cos(α)
+        </div>
+      </article>
+
+      <article class="card" data-category="physique">
+        <span class="badge physique">Physique • Énergie</span>
+        <h2>2. Énergie Cinétique & Énergie Potentielle</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Théorème de l'énergie cinétique (TEC) et conservation de l'énergie mécanique.
+        </p>
+        <div class="formula-box">
+          Ec = ½ · m · v²<br />
+          ΔEc = Ec(B) - Ec(A) = Σ W(F_ext)<br />
+          Em = Ec + Epp + Epe
+        </div>
+      </article>
+
+      <article class="card" data-category="physique">
+        <span class="badge physique">Physique • Électricité</span>
+        <h2>3. Champ électrostatique & Condensateurs</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Force de Coulomb, champ uniforme entre deux armatures et énergie emmagasinée.
+        </p>
+        <div class="formula-box">
+          F = q · E &nbsp;|&nbsp; E = U / d<br />
+          q = C · U &nbsp;|&nbsp; Ee = ½ · C · U²
+        </div>
+      </article>
+
+      <!-- CHIMIE -->
+      <article class="card" data-category="chimie">
+        <span class="badge chimie">Chimie • Organique</span>
+        <h2>1. Hydrocarbures saturés : Les Alcanes</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Formule générale, nomenclature IUPAC, isomérie de chaîne et réactions de substitution.
+        </p>
+        <div class="formula-box">
+          Formule générale : CₙH₂ₙ₊₂<br />
+          Combustion complète : CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → n CO₂ + (n+1) H₂O
+        </div>
+      </article>
+
+      <article class="card" data-category="chimie">
+        <span class="badge chimie">Chimie • Organique</span>
+        <h2>2. Alcènes et Alcynes</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Liaisons multiples, isomérie Z/E, réactions d'addition et règle de Markovnikov.
+        </p>
+        <div class="formula-box">
+          Alcènes : CₙH₂ₙ &nbsp;|&nbsp; Alcynes : CₙH₂ₙ₋₂
+        </div>
+      </article>
+
+      <article class="card" data-category="chimie">
+        <span class="badge chimie">Chimie • Générale</span>
+        <h2>3. Oxydoréduction en solution aqueuse</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Couples Ox/Red, demi-équations électroniques, règle du gamma et dosages redox.
+        </p>
+        <div class="formula-box">
+          Ox + n e⁻ ⇌ Red<br />
+          À l'équivalence : n(Ox) / a = n(Red) / b
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === "all" || card.dataset.category === filter) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
