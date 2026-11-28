@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVT — Première S1</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --bio: #4ade80;
+      --geo: #f59e0b;
+      --accent: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 3.5rem;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: var(--bio);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    header h1 {
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active[data-filter="all"] {
+      border-color: var(--text);
+      background: #21262d;
+    }
+
+    .tab-btn.active[data-filter="biologie"] {
+      border-color: var(--bio);
+      color: var(--bio);
+    }
+
+    .tab-btn.active[data-filter="geologie"] {
+      border-color: var(--geo);
+      color: var(--geo);
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge.biologie {
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--bio);
+    }
+
+    .badge.geologie {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--geo);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .key-points {
+      background: #0d1117;
+      border-left: 3px solid var(--bio);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin-top: 0.75rem;
+      color: #c9d1d9;
+    }
+
+    .card[data-category="geologie"] .key-points {
+      border-left-color: var(--geo);
+    }
+
+    .key-points ul {
+      padding-left: 1.1rem;
+    }
+
+    /* Mini Quiz rapide */
+    .quiz-box {
+      margin-top: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .quiz-box h2 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1117;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--bio);
+      background: rgba(74, 222, 128, 0.15);
+    }
+
+    .opt-btn.wrong {
+      border-color: #f87171;
+      background: rgba(248, 113, 113, 0.15);
+    }
+
+    #quiz-feedback {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html">← Accueil</a>
+    <h1>SVT 1S1</h1>
+    <a href="pc.html">PC →</a>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-filter="all">Tout</button>
+      <button class="tab-btn" data-filter="biologie">Biologie</button>
+      <button class="tab-btn" data-filter="geologie">Géologie</button>
+    </div>
+
+    <div class="grid">
+      <!-- BIOLOGIE -->
+      <article class="card" data-category="biologie">
+        <span class="badge biologie">Biologie • Cellule & Métabolisme</span>
+        <h2>1. La cellule et l'ADN</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Structure de la molécule d'ADN, réplication semi-conservative et expression de l'information génétique.
+        </p>
+        <div class="key-points">
+          <ul>
+            <li>Double hélice antiparallèle de nucléotides (A–T et C–G).</li>
+            <li>La réplication permet de conserver l'information d'une cellule mère aux cellules filles.</li>
+            <li>Transcription (ADN → ARNm) puis traduction (ARNm → protéine).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" data-category="biologie">
+        <span class="badge biologie">Biologie • Fonctionnement de l'organisme</span>
+        <h2>2. Systèmes nerveux et régulation</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Message nerveux, synapse, réflexe myotatique et régulation des paramètres biologiques.
+        </p>
+        <div class="key-points">
+          <ul>
+            <li>Potentiel d'action : codage en fréquence le long de la fibre nerveuse.</li>
+            <li>Transmission synaptique : libération de neurotransmetteurs dans la fente.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- GÉOLOGIE -->
+      <article class="card" data-category="geologie">
+        <span class="badge geologie">Géologie • Tectonique</span>
+        <h2>3. Dynamique de la lithosphère et magmatisme</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Mouvements des plaques lithosphériques, zones de divergence / convergence et roches magmatiques.
+        </p>
+        <div class="key-points">
+          <ul>
+            <li>Dorsales : divergence, fusion partielle du manteau, basalte et gabbro.</li>
+            <li>Subduction : plongée de la lithosphère océanique, volcanisme andésitique et plutons granitiques.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- MINI QUIZ -->
+    <section class="quiz-box">
+      <h2>Quiz éclair — Biologie</h2>
+      <p style="font-size: 0.95rem;">
+        Dans la molécule d'ADN, quelle base azotée s'apparie systématiquement avec l'Adénine (A) ?
+      </p>
+      <div class="options">
+        <button class="opt-btn" data-answer="wrong">Cytosine (C)</button>
+        <button class="opt-btn" data-answer="correct">Thymine (T)</button>
+        <button class="opt-btn" data-answer="wrong">Uracile (U)</button>
+      </div>
+      <p id="quiz-feedback"></p>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter)
+            ? "block"
+            : "none";
+        });
+      });
+    });
+
+    const optBtns = document.querySelectorAll(".opt-btn");
+    const feedback = document.getElementById("quiz-feedback");
+
+    optBtns.forEach(opt => {
+      opt.addEventListener("click", () => {
+        optBtns.forEach(b => b.classList.remove("correct", "wrong"));
+        if (opt.dataset.answer === "correct") {
+          opt.classList.add("correct");
+          feedback.textContent = "Bien vu ! Dans l'ADN, A s'associe à T (et C à G). L'Uracile (U) remplace la Thymine dans l'ARN.";
+        } else {
+          opt.classList.add("wrong");
+          feedback.textContent = "Pas tout à fait — réessaie ! Pense aux paires complémentaires de l'ADN.";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
