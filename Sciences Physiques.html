@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physique-Chimie — 1ère S (Programme Sénégal)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-2: #0f141b;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #9aa4b0;
+      --phys: #38bdf8;
+      --chem: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    header a {
+      color: var(--phys);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    header h1 {
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      flex: 1 1 135px;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active[data-filter="all"] {
+      border-color: var(--text);
+      background: #21262d;
+    }
+
+    .tab-btn.active[data-filter="physique"] {
+      border-color: var(--phys);
+      color: var(--phys);
+    }
+
+    .tab-btn.active[data-filter="chimie"] {
+      border-color: var(--chem);
+      color: var(--chem);
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge.physique {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--phys);
+    }
+
+    .badge.chimie {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--chem);
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+    }
+
+    details {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--phys);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .card[data-category="chimie"] details {
+      border-left-color: var(--chem);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--text);
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-content {
+      margin-top: 0.75rem;
+      font-size: 0.91rem;
+      color: #d0d7de;
+    }
+
+    .details-content h3 {
+      font-size: 0.95rem;
+      margin: 0.7rem 0 0.25rem;
+      color: #fff;
+    }
+
+    .details-content ul {
+      padding-left: 1.15rem;
+    }
+
+    .details-content li {
+      margin-bottom: 0.35rem;
+    }
+
+    .formula {
+      font-family: "Courier New", monospace;
+      background: #161b22;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: #e6edf3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html">← Accueil</a>
+    <h1>Physique-Chimie 1ère S • Sénégal</h1>
+    <a href="svt.html">SVT →</a>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      Programme de <strong>Sciences Physiques (Physique et Chimie) — Première S (Sénégal)</strong>. Filtre par discipline ou ouvre chaque chapitre pour consulter l'essentiel du cours et les relations clés.
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-filter="all">Tout (8 chapitres)</button>
+      <button class="tab-btn" data-filter="physique">Physique</button>
+      <button class="tab-btn" data-filter="chimie">Chimie</button>
+    </div>
+
+    <div class="grid">
+
+      <!-- PHYSIQUE 1 -->
+      <article class="card" data-category="physique">
+        <span class="badge physique">Physique • Mécanique</span>
+        <h2>Travail, énergie cinétique et énergie potentielle</h2>
+        <p class="summary">Travail d'une force, puissance, théorème de l'énergie cinétique et énergie mécanique.</p>
+        <details open>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Travail et puissance</h3>
+            <ul>
+              <li>Travail d'une force constante <span class="formula">F</span> le long d'un déplacement rectiligne <span class="formula">AB</span> : <span class="formula">W(F) = F · AB · cos(α)</span> (en joules, <span class="formula">J</span>).</li>
+              <li>Travail du poids : <span class="formula">W(P) = m · g · (z_A - z_B)</span> (moteur si descente, résistant si montée).</li>
+              <li>Puissance moyenne : <span class="formula">P_m = W / Δt</span> ; puissance instantanée : <span class="formula">P = F · v · cos(α)</span> (en watts, <span class="formula">W</span>).</li>
+            </ul>
+            <h3>2. Énergie cinétique, potentielle et mécanique</h3>
+            <ul>
+              <li>Énergie cinétique : <span class="formula">E_c = (1/2) · m · v²</span> ; Théorème de l'énergie cinétique : <span class="formula">ΔE_c = Σ W(F_ext)</span>.</li>
+              <li>Énergie potentielle de pesanteur : <span class="formula">E_pp = m · g · z + Cte</span> ; Énergie mécanique : <span class="formula">E_m = E_c + E_pp</span> (conservée si seules des forces conservatives travaillent).</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- PHYSIQUE 2 -->
+      <article class="card" data-category="physique">
+        <span class="badge physique">Physique • Thermodynamique</span>
+        <h2>Transferts thermiques et calorimétrie</h2>
+        <p class="summary">Chaleur sensible, chaleur latente de changement d'état et bilan thermique.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Chaleur sensible et chaleur latente</h3>
+            <ul>
+              <li>Chaleur sensible (sans changement d'état) : <span class="formula">Q = m · c · (T_f - T_i)</span>.</li>
+              <li>Chaleur latente (changement d'état à température constante) : <span class="formula">Q = m · L</span>.</li>
+            </ul>
+            <h3>2. Bilan thermique</h3>
+            <ul>
+              <li>Dans un système isolé thermiquement (calorimètre), la somme des transferts thermiques vaut zéro : <span class="formula">Σ Q_i = 0</span> à l'équilibre thermique.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- PHYSIQUE 3 -->
+      <article class="card" data-category="physique">
+        <span class="badge physique">Physique • Électrostatique</span>
+        <h2>Champ électrostatique, potentiel et condensateurs</h2>
+        <p class="summary">Loi de Coulomb, champ uniforme, différence de potentiel et capacité d'un condensateur.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Force et champ électrostatiques</h3>
+            <ul>
+              <li>Loi de Coulomb entre deux charges ponctuelles : <span class="formula">F = k · |q_1 · q_2| / r²</span>.</li>
+              <li>Force subie par une charge <span class="formula">q</span> dans un champ <span class="formula">E</span> : <span class="formula">F = q · E</span> ; entre deux plaques planes distantes de <span class="formula">d</span> soumises à <span class="formula">U</span> : <span class="formula">E = U / d</span>.</li>
+            </ul>
+            <h3>2. Condensateurs</h3>
+            <ul>
+              <li>Charge et tension : <span class="formula">q = C · U</span> (capacité <span class="formula">C</span> en farads, <span class="formula">F</span>).</li>
+              <li>Énergie emmagasinée : <span class="formula">E_e = (1/2) · C · U² = q² / (2C)</span>.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- PHYSIQUE 4 -->
+      <article class="card" data-category="physique">
+        <span class="badge physique">Physique • Électromagnétisme & Optique</span>
+        <h2>Champ magnétique, induction et optique géométrique</h2>
+        <p class="summary">Aimants, courants, force de Laplace, induction électromagnétique et lentilles minces.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Magnétisme et induction</h3>
+            <ul>
+              <li>Vecteur champ magnétique <span class="formula">B</span> (en teslas, <span class="formula">T</span>) ; force de Laplace sur un conducteur de longueur <span class="formula">l</span> parcouru par <span class="formula">I</span> : <span class="formula">F = I · l ∧ B</span>.</li>
+              <li>Flux magnétique <span class="formula">Φ = B · S · cos(α)</span> et loi de Faraday / Lenz pour la force électromotrice induite.</li>
+            </ul>
+            <h3>2. Optique géométrique (lentilles minces)</h3>
+            <ul>
+              <li>Vergence : <span class="formula">C = 1 / f'</span> (en dioptries, <span class="formula">δ</span>, avec <span class="formula">f'</span> en mètres).</li>
+              <li>Relation de conjugaison : <span class="formula">1/OA' - 1/OA = 1/OA'</span> ; grandissement : <span class="formula">γ = A'B' / AB = OA' / OA</span>.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHIMIE 1 -->
+      <article class="card" data-category="chimie">
+        <span class="badge chimie">Chimie générale • Chapitre 1</span>
+        <h2>Quantité de matière, solutions aqueuses et avancement</h2>
+        <p class="summary">Mole, concentration molaire, dilution, tableau d'avancement et réactif limitant.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Quantité de matière et concentrations</h3>
+            <ul>
+              <li>Quantité de matière : <span class="formula">n = m / M = N / N_A = V / V_m</span> (pour un gaz).</li>
+              <li>Concentration molaire : <span class="formula">C = n / V</span> ; lors d'une dilution : <span class="formula">C_i · V_i = C_f · V_f</span>.</li>
+            </ul>
+            <h3>2. Bilan de matière et réactif limitant</h3>
+            <ul>
+              <li>Dans une transformation chimique modélisée par une équation bilan, l'avancement <span class="formula">x</span> suit l'évolution des quantités de matière : <span class="formula">n(t) = n_0 ± ν · x(t)</span>.</li>
+              <li>Le réactif limitant est celui qui s'épuise en premier et détermine l'avancement maximal <span class="formula">x_max</span> (en l'absence de limitation autre).</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHIMIE 2 -->
+      <article class="card" data-category="chimie">
+        <span class="badge chimie">Chimie générale • Chapitre 2</span>
+        <h2>Réactions d'oxydoréduction et dosages</h2>
+        <p class="summary">Couples Ox/Red, demi-équations électroniques, classification et titrage direct.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Couples oxydant / réducteur</h3>
+            <ul>
+              <li>Un oxydant capte des électrons ; un réducteur cède des électrons : <span class="formula">Ox + n e⁻ ⇌ Red</span>.</li>
+              <li>L'oxydation correspond à une perte d'électrons et la réduction à un gain d'électrons.</li>
+            </ul>
+            <h3>2. Dosage (titrage)</h3>
+            <ul>
+              <li>À l'équivalence, les réactifs titré et titrant ont été introduits dans les proportions stœchiométriques : <span class="formula">n_A / a = n_B / b</span>.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHIMIE 3 -->
+      <article class="card" data-category="chimie">
+        <span class="badge chimie">Chimie organique • Chapitre 3</span>
+        <h2>Hydrocarbures saturés et insaturés (alcanes, alcènes, alcynes)</h2>
+        <p class="summary">Formules brutes, nomenclature, isoméries, combustions et réactions d'addition/substitution.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Familles et formules générales</h3>
+            <ul>
+              <li><strong>Alcanes</strong> (chaîne carbonée saturée, liaisons simples) : <span class="formula">C_nH_{2n+2}</span>.</li>
+              <li><strong>Alcènes</strong> (une double liaison <span class="formula">C=C</span>) : <span class="formula">C_nH_{2n}</span> ; <strong>Alcynes</strong> (une triple liaison <span class="formula">C≡C</span>) : <span class="formula">C_nH_{2n-2}</span>.</li>
+            </ul>
+            <h3>2. Réactivité</h3>
+            <ul>
+              <li>Combustion complète dans le dioxygène : produit <span class="formula">CO_2</span> et <span class="formula">H_2O</span>.</li>
+              <li>Les alcanes donnent surtout des réactions de substitution ; les alcènes et alcynes sont le siège de réactions d'addition (et polymérisation pour les alcènes).</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHIMIE 4 -->
+      <article class="card" data-category="chimie">
+        <span class="badge chimie">Chimie organique • Chapitre 4</span>
+        <h2>Composés oxygénés et chimie organique</h2>
+        <p class="summary">Alcools, composés carbonylés, acides carboxyliques et réactions caractéristiques.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Groupes caractéristiques</h3>
+            <ul>
+              <li><strong>Alcools</strong> : groupe hydroxyle <span class="formula">-OH</span> lié à un carbone tétragonal (classes primaire, secondaire, tertiaire).</li>
+              <li><strong>Aldéhydes / Cétones</strong> : groupe carbonyle <span class="formula">C=O</span> ; <strong>Acides carboxyliques</strong> : groupe carboxyle <span class="formula">-COOH</span>.</li>
+            </ul>
+            <h3>2. Oxydations ménagées</h3>
+            <ul>
+              <li>L'oxydation ménagée d'un alcool primaire conduit à un aldéhyde puis à un acide carboxylique ; celle d'un alcool secondaire conduit à une cétone ; un alcool tertiaire ne s'oxyde pas sans rupture de chaîne.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter)
+            ? "block"
+            : "none";
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
