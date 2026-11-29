@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SVT — Première S1</title>
+  <title>SVT — 1ère S (Programme Sénégal)</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -11,9 +11,9 @@
       --border: #30363d;
       --text: #e6edf3;
       --muted: #8b949e;
-      --bio: #4ade80;
+      --cell: #4ade80;
+      --physio: #38bdf8;
       --geo: #f59e0b;
-      --accent: #a78bfa;
     }
 
     * {
@@ -43,30 +43,32 @@
     }
 
     header a {
-      color: var(--bio);
+      color: var(--cell);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
     }
 
     header h1 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      text-align: center;
     }
 
     .container {
-      max-width: 850px;
+      max-width: 860px;
       margin: 1.5rem auto;
       padding: 0 1rem;
     }
 
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 1.5rem;
     }
 
     .tab-btn {
-      flex: 1;
+      flex: 1 1 140px;
       padding: 0.7rem;
       border: 1px solid var(--border);
       background: var(--card);
@@ -82,9 +84,14 @@
       background: #21262d;
     }
 
-    .tab-btn.active[data-filter="biologie"] {
-      border-color: var(--bio);
-      color: var(--bio);
+    .tab-btn.active[data-filter="cytologie"] {
+      border-color: var(--cell);
+      color: var(--cell);
+    }
+
+    .tab-btn.active[data-filter="physiologie"] {
+      border-color: var(--physio);
+      color: var(--physio);
     }
 
     .tab-btn.active[data-filter="geologie"] {
@@ -114,9 +121,14 @@
       margin-bottom: 0.6rem;
     }
 
-    .badge.biologie {
+    .badge.cytologie {
       background: rgba(74, 222, 128, 0.15);
-      color: var(--bio);
+      color: var(--cell);
+    }
+
+    .badge.physiologie {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--physio);
     }
 
     .badge.geologie {
@@ -125,18 +137,22 @@
     }
 
     .card h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       margin-bottom: 0.5rem;
     }
 
     .key-points {
       background: #0d1117;
-      border-left: 3px solid var(--bio);
+      border-left: 3px solid var(--cell);
       padding: 0.75rem 1rem;
       border-radius: 6px;
       font-size: 0.92rem;
       margin-top: 0.75rem;
       color: #c9d1d9;
+    }
+
+    .card[data-category="physiologie"] .key-points {
+      border-left-color: var(--physio);
     }
 
     .card[data-category="geologie"] .key-points {
@@ -146,131 +162,99 @@
     .key-points ul {
       padding-left: 1.1rem;
     }
-
-    /* Mini Quiz rapide */
-    .quiz-box {
-      margin-top: 2rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-
-    .quiz-box h2 {
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-
-    .options {
-      display: grid;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .opt-btn {
-      text-align: left;
-      padding: 0.65rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0d1117;
-      color: var(--text);
-      cursor: pointer;
-      font-size: 0.92rem;
-    }
-
-    .opt-btn.correct {
-      border-color: var(--bio);
-      background: rgba(74, 222, 128, 0.15);
-    }
-
-    .opt-btn.wrong {
-      border-color: #f87171;
-      background: rgba(248, 113, 113, 0.15);
-    }
-
-    #quiz-feedback {
-      margin-top: 0.75rem;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
 
   <header>
     <a href="index.html">← Accueil</a>
-    <h1>SVT 1S1</h1>
+    <h1>SVT 1ère S • Sénégal</h1>
     <a href="pc.html">PC →</a>
   </header>
 
   <main class="container">
     <div class="tabs">
-      <button class="tab-btn active" data-filter="all">Tout</button>
-      <button class="tab-btn" data-filter="biologie">Biologie</button>
+      <button class="tab-btn active" data-filter="all">Tout le programme</button>
+      <button class="tab-btn" data-filter="cytologie">Biologie cellulaire</button>
+      <button class="tab-btn" data-filter="physiologie">Physiologie</button>
       <button class="tab-btn" data-filter="geologie">Géologie</button>
     </div>
 
     <div class="grid">
-      <!-- BIOLOGIE -->
-      <article class="card" data-category="biologie">
-        <span class="badge biologie">Biologie • Cellule & Métabolisme</span>
-        <h2>1. La cellule et l'ADN</h2>
+      <!-- BIOLOGIE CELLULAIRE -->
+      <article class="card" data-category="cytologie">
+        <span class="badge cytologie">Biologie cellulaire</span>
+        <h2>Organisation cellulaire, échanges et division (mitose)</h2>
         <p style="color: var(--muted); font-size: 0.92rem;">
-          Structure de la molécule d'ADN, réplication semi-conservative et expression de l'information génétique.
+          Étude de la cellule vivante, des échanges cellulaires, de la mitose et des chromosomes.
         </p>
         <div class="key-points">
           <ul>
-            <li>Double hélice antiparallèle de nucléotides (A–T et C–G).</li>
-            <li>La réplication permet de conserver l'information d'une cellule mère aux cellules filles.</li>
-            <li>Transcription (ADN → ARNm) puis traduction (ARNm → protéine).</li>
+            <li>Structure cellulaire (procaryotes / eucaryotes, cas particuliers des bactéries et virus).</li>
+            <li>Échanges cellulaires (osmose, dialyse, diffusion et transport actif).</li>
+            <li>Mitose : interphase, prophase, métaphase, anaphase, télophase et cycle chromosomique.</li>
           </ul>
         </div>
       </article>
 
-      <article class="card" data-category="biologie">
-        <span class="badge biologie">Biologie • Fonctionnement de l'organisme</span>
-        <h2>2. Systèmes nerveux et régulation</h2>
+      <article class="card" data-category="cytologie">
+        <span class="badge cytologie">Biologie cellulaire</span>
+        <h2>Les acides nucléiques et la synthèse des protéines</h2>
         <p style="color: var(--muted); font-size: 0.92rem;">
-          Message nerveux, synapse, réflexe myotatique et régulation des paramètres biologiques.
+          ADN, ARN et mécanismes d'expression de l'information génétique.
         </p>
         <div class="key-points">
           <ul>
-            <li>Potentiel d'action : codage en fréquence le long de la fibre nerveuse.</li>
-            <li>Transmission synaptique : libération de neurotransmetteurs dans la fente.</li>
+            <li>Transcription dans le noyau : formation de l'ARN messager (ARNm) à partir d'un brin d'ADN.</li>
+            <li>Traduction dans le cytoplasme : assemblage des acides aminés grâce aux ribosomes et ARNt.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PHYSIOLOGIE -->
+      <article class="card" data-category="physiologie">
+        <span class="badge physiologie">Physiologie humaine</span>
+        <h2>Nutrition, digestion et devenir des nutriments</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Aliments, simplification moléculaire dans le tube digestif, absorption et rations alimentaires.
+        </p>
+        <div class="key-points">
+          <ul>
+            <li>Transformation des aliments en nutriments sous l'action des enzymes digestives.</li>
+            <li>Absorption intestinale (sang et lymphe) et adaptation de la ration alimentaire.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" data-category="physiologie">
+        <span class="badge physiologie">Physiologie humaine</span>
+        <h2>Libération d'énergie : respiration et fermentation</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Voies métaboliques permettant la production d'énergie (ATP) à partir des métabolites.
+        </p>
+        <div class="key-points">
+          <ul>
+            <li>Respiration cellulaire : oxydation complète en présence de dioxygène (glycolyse, cycle de Krebs, chaîne respiratoire).</li>
+            <li>Fermentation : dégradation incomplète en anaérobiose avec un rendement énergétique plus faible.</li>
           </ul>
         </div>
       </article>
 
       <!-- GÉOLOGIE -->
       <article class="card" data-category="geologie">
-        <span class="badge geologie">Géologie • Tectonique</span>
-        <h2>3. Dynamique de la lithosphère et magmatisme</h2>
+        <span class="badge geologie">Géologie • Sénégal</span>
+        <h2>Roches, carte géologique et géologie du Sénégal</h2>
         <p style="color: var(--muted); font-size: 0.92rem;">
-          Mouvements des plaques lithosphériques, zones de divergence / convergence et roches magmatiques.
+          Roches magmatiques, sédimentaires/résiduelles et métamorphiques, datation et ensembles géologiques du Sénégal.
         </p>
         <div class="key-points">
           <ul>
-            <li>Dorsales : divergence, fusion partielle du manteau, basalte et gabbro.</li>
-            <li>Subduction : plongée de la lithosphère océanique, volcanisme andésitique et plutons granitiques.</li>
+            <li>Grands ensembles du Sénégal : bassin sédimentaire côtier (maastrichtien, tertiaire, quaternaire), socle oriental / Kédougou-Kéniéba et formations volcaniques (Cap-Vert).</li>
+            <li>Ressources géologiques (phosphates, calcaires, minerais, matériaux de construction, eau) et principes de datation / paléogéographie.</li>
           </ul>
         </div>
       </article>
     </div>
-
-    <!-- MINI QUIZ -->
-    <section class="quiz-box">
-      <h2>Quiz éclair — Biologie</h2>
-      <p style="font-size: 0.95rem;">
-        Dans la molécule d'ADN, quelle base azotée s'apparie systématiquement avec l'Adénine (A) ?
-      </p>
-      <div class="options">
-        <button class="opt-btn" data-answer="wrong">Cytosine (C)</button>
-        <button class="opt-btn" data-answer="correct">Thymine (T)</button>
-        <button class="opt-btn" data-answer="wrong">Uracile (U)</button>
-      </div>
-      <p id="quiz-feedback"></p>
-    </section>
   </main>
 
   <script>
@@ -288,22 +272,6 @@
             ? "block"
             : "none";
         });
-      });
-    });
-
-    const optBtns = document.querySelectorAll(".opt-btn");
-    const feedback = document.getElementById("quiz-feedback");
-
-    optBtns.forEach(opt => {
-      opt.addEventListener("click", () => {
-        optBtns.forEach(b => b.classList.remove("correct", "wrong"));
-        if (opt.dataset.answer === "correct") {
-          opt.classList.add("correct");
-          feedback.textContent = "Bien vu ! Dans l'ADN, A s'associe à T (et C à G). L'Uracile (U) remplace la Thymine dans l'ARN.";
-        } else {
-          opt.classList.add("wrong");
-          feedback.textContent = "Pas tout à fait — réessaie ! Pense aux paires complémentaires de l'ADN.";
-        }
       });
     });
   </script>
