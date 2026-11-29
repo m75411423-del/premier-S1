@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathématiques — 1ère S (Programme Sénégal)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-2: #0f141b;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #9aa4b0;
+      --alg: #60a5fa;
+      --ana: #c084fc;
+      --geo: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    header a {
+      color: var(--alg);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    header h1 {
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      flex: 1 1 135px;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active[data-filter="all"] {
+      border-color: var(--text);
+      background: #21262d;
+    }
+
+    .tab-btn.active[data-filter="algebre"] {
+      border-color: var(--alg);
+      color: var(--alg);
+    }
+
+    .tab-btn.active[data-filter="analyse"] {
+      border-color: var(--ana);
+      color: var(--ana);
+    }
+
+    .tab-btn.active[data-filter="geometrie"] {
+      border-color: var(--geo);
+      color: var(--geo);
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge.algebre {
+      background: rgba(96, 165, 250, 0.15);
+      color: var(--alg);
+    }
+
+    .badge.analyse {
+      background: rgba(192, 132, 252, 0.15);
+      color: var(--ana);
+    }
+
+    .badge.geometrie {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--geo);
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+    }
+
+    details {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--alg);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .card[data-category="analyse"] details {
+      border-left-color: var(--ana);
+    }
+
+    .card[data-category="geometrie"] details {
+      border-left-color: var(--geo);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--text);
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-content {
+      margin-top: 0.75rem;
+      font-size: 0.91rem;
+      color: #d0d7de;
+    }
+
+    .details-content h3 {
+      font-size: 0.95rem;
+      margin: 0.7rem 0 0.25rem;
+      color: #fff;
+    }
+
+    .details-content ul {
+      padding-left: 1.15rem;
+    }
+
+    .details-content li {
+      margin-bottom: 0.35rem;
+    }
+
+    .formula {
+      font-family: "Courier New", monospace;
+      background: #161b22;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: #e6edf3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html">← Accueil</a>
+    <h1>Maths 1ère S • Sénégal</h1>
+    <a href="pc.html">PC →</a>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      Programme de <strong>Mathématiques — Première S (Sénégal)</strong>. Filtre par domaine (Algèbre, Analyse, Géométrie) et ouvre chaque chapitre pour consulter l'essentiel du cours et les formules clés.
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-filter="all">Tout (7 chapitres)</button>
+      <button class="tab-btn" data-filter="algebre">Algèbre</button>
+      <button class="tab-btn" data-filter="analyse">Analyse</button>
+      <button class="tab-btn" data-filter="geometrie">Géométrie</button>
+    </div>
+
+    <div class="grid">
+
+      <!-- CHAPITRE 1 : ALGÈBRE -->
+      <article class="card" data-category="algebre">
+        <span class="badge algebre">Algèbre • Chapitre 1</span>
+        <h2>Équations et inéquations du second degré</h2>
+        <p class="summary">Discriminant, factorisation, somme et produit des racines, étude de signe et systèmes.</p>
+        <details open>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Discriminant et racines</h3>
+            <ul>
+              <li>Pour <span class="formula">ax² + bx + c = 0</span> avec <span class="formula">a ≠ 0</span>, on calcule <span class="formula">Δ = b² - 4ac</span>.</li>
+              <li>Si <span class="formula">Δ &gt; 0</span> : deux racines réelles distinctes <span class="formula">x₁ = (-b - √Δ)/(2a)</span> et <span class="formula">x₂ = (-b + √Δ)/(2a)</span>.</li>
+              <li>Si <span class="formula">Δ = 0</span> : une racine double <span class="formula">x₀ = -b/(2a)</span>.</li>
+              <li>Si <span class="formula">Δ &lt; 0</span> : aucune racine réelle.</li>
+            </ul>
+            <h3>2. Somme, produit et signe</h3>
+            <ul>
+              <li>Somme : <span class="formula">S = x₁ + x₂ = -b/a</span> ; Produit : <span class="formula">P = x₁ · x₂ = c/a</span>.</li>
+              <li>Le trinôme est du signe de <span class="formula">a</span> à l'extérieur des racines (quand <span class="formula">Δ &gt; 0</span>) et partout du signe de <span class="formula">a</span> (sauf en <span class="formula">x₀</span> si nul) quand <span class="formula">Δ ≤ 0</span>.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHAPITRE 2 : ALGÈBRE -->
+      <article class="card" data-category="algebre">
+        <span class="badge algebre">Algèbre • Chapitre 2</span>
+        <h2>Systèmes linéaires et dénombrement</h2>
+        <p class="summary">Résolution de systèmes d'équations/inéquations, principes multiplicatif et additif, arrangements et combinaisons.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Systèmes linéaires</h3>
+            <ul>
+              <li>Résolution par substitution, combinaison linéaire ou déterminant (méthode du pivot / Cramer).</li>
+            </ul>
+            <h3>2. Dénombrement</h3>
+            <ul>
+              <li><strong>p-uplets</strong> d'un ensemble à <span class="formula">n</span> éléments : <span class="formula">nᵖ</span>.</li>
+              <li><strong>Arrangements</strong> sans répétition (<span class="formula">0 ≤ p ≤ n</span>) : <span class="formula">Aₙᵖ = n! / (n - p)!</span> ; permutations : <span class="formula">n!</span>.</li>
+              <li><strong>Combinaisons</strong> de <span class="formula">p</span> éléments parmi <span class="formula">n</span> : <span class="formula">Cₙᵖ = n! / [p!(n - p)!]</span>.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHAPITRE 3 : ANALYSE -->
+      <article class="card" data-category="analyse">
+        <span class="badge analyse">Analyse • Chapitre 3</span>
+        <h2>Généralités sur les fonctions, limites et continuité</h2>
+        <p class="summary">Ensemble de définition, parité, périodicité, opérations sur les limites, asymptotes et continuité.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Propriétés et limites</h3>
+            <ul>
+              <li>Fonction paire : <span class="formula">f(-x) = f(x)</span> (symétrie axiale) ; impaire : <span class="formula">f(-x) = -f(x)</span> (symétrie centrale).</li>
+              <li>Limites à l'infini et en un point, formes indéterminées (<span class="formula">∞ - ∞</span>, <span class="formula">0/0</span>, <span class="formula">∞/∞</span>, <span class="formula">0 × ∞</span>).</li>
+            </ul>
+            <h3>2. Asymptotes et continuité</h3>
+            <ul>
+              <li>Asymptote verticale <span class="formula">x = a</span>, horizontale <span class="formula">y = L</span>, oblique <span class="formula">y = ax + b</span> si <span class="formula">lim [f(x) - (ax + b)] = 0</span>.</li>
+              <li>Continuité en un point et sur un intervalle ; théorème des valeurs intermédiaires (TVI) pour l'existence de solutions.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHAPITRE 4 : ANALYSE -->
+      <article class="card" data-category="analyse">
+        <span class="badge analyse">Analyse • Chapitre 4</span>
+        <h2>Dérivation et étude de fonctions</h2>
+        <p class="summary">Nombre dérivé, tangente, fonctions dérivées, sens de variation et extrema.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Nombre dérivé et tangente</h3>
+            <ul>
+              <li><span class="formula">f'(a) = lim [f(a + h) - f(a)] / h</span> (quand cette limite est finie).</li>
+              <li>Équation de la tangente au point d'abscisse <span class="formula">a</span> : <span class="formula">y = f'(a)(x - a) + f(a)</span>.</li>
+            </ul>
+            <h3>2. Dérivées usuelles et variations</h3>
+            <ul>
+              <li><span class="formula">(xⁿ)' = n·xⁿ⁻¹</span>, <span class="formula">(1/x)' = -1/x²</span>, <span class="formula">(√x)' = 1/(2√x)</span>, <span class="formula">(u + v)' = u' + v'</span>, <span class="formula">(uv)' = u'v + uv'</span>, <span class="formula">(u/v)' = (u'v - uv')/v²</span>.</li>
+              <li>Le signe de <span class="formula">f'(x)</span> donne les variations de <span class="formula">f</span> : <span class="formula">f' &gt; 0</span> → croissante ; <span class="formula">f' &lt; 0</span> → décroissante.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHAPITRE 5 : ANALYSE -->
+      <article class="card" data-category="analyse">
+        <span class="badge analyse">Analyse • Chapitre 5</span>
+        <h2>Suites numériques</h2>
+        <p class="summary">Suites arithmétiques, suites géométriques, sens de variation, convergence et sommes.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Suite arithmétique de raison r</h3>
+            <ul>
+              <li><span class="formula">uₙ₊₁ = uₙ + r</span> et <span class="formula">uₙ = u₀ + n·r</span> (ou <span class="formula">uₚ + (n - p)r</span>).</li>
+              <li>Somme de termes consécutifs : <span class="formula">S = (nombre de termes) × (premier + dernier) / 2</span>.</li>
+            </ul>
+            <h3>2. Suite géométrique de raison q</h3>
+            <ul>
+              <li><span class="formula">uₙ₊₁ = q · uₙ</span> et <span class="formula">uₙ = u₀ · qⁿ</span>.</li>
+              <li>Somme (pour <span class="formula">q ≠ 1</span>) : <span class="formula">S = (premier terme) × (1 - q^(nombre de termes)) / (1 - q)</span>.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHAPITRE 6 : GÉOMÉTRIE -->
+      <article class="card" data-category="geometrie">
+        <span class="badge geometrie">Géométrie • Chapitre 6</span>
+        <h2>Barycentre, produit scalaire et trigonométrie</h2>
+        <p class="summary">Points pondérés, lignes de niveau, produit scalaire dans le plan et formules trigonométriques.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Barycentre</h3>
+            <ul>
+              <li>Barycentre <span class="formula">G</span> de <span class="formula">(A, α)</span> et <span class="formula">(B, β)</span> avec <span class="formula">α + β ≠ 0</span> : <span class="formula">α·GA + β·GB = 0</span> (en vecteurs).</li>
+              <li>Associativité : permet de réduire le barycentre de plusieurs points.</li>
+            </ul>
+            <h3>2. Produit scalaire et trigonométrie</h3>
+            <ul>
+              <li><span class="formula">u · v = ||u|| · ||v|| · cos(u, v) = x·x' + y·y'</span> (en base orthonormée).</li>
+              <li>Relations fondamentales : <span class="formula">cos²x + sin²x = 1</span>, formules d'addition et de duplication.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHAPITRE 7 : GÉOMÉTRIE -->
+      <article class="card" data-category="geometrie">
+        <span class="badge geometrie">Géométrie • Chapitre 7</span>
+        <h2>Géométrie analytique et transformations du plan</h2>
+        <p class="summary">Équations de droites et de cercles, translations, homothéties, symétries et rotations.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Droites et cercles</h3>
+            <ul>
+              <li>Équation cartésienne de droite : <span class="formula">ax + by + c = 0</span> avec vecteur normal <span class="formula">n(a, b)</span> et vecteur directeur <span class="formula">u(-b, a)</span>.</li>
+              <li>Équation d'un cercle de centre <span class="formula">Ω(x₀, y₀)</span> et de rayon <span class="formula">R</span> : <span class="formula">(x - x₀)² + (y - y₀)² = R²</span>.</li>
+            </ul>
+            <h3>2. Transformations usuelles</h3>
+            <ul>
+              <li>Translation, symétrie centrale / orthogonale, rotation et homothétie (conservation de l'alignement, du parallélisme ou des angles/distances selon la transformation).</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter)
+            ? "block"
+            : "none";
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
