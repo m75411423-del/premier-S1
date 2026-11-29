@@ -8,9 +8,10 @@
     :root {
       --bg: #0d1117;
       --card: #161b22;
+      --card-2: #0f141b;
       --border: #30363d;
       --text: #e6edf3;
-      --muted: #8b949e;
+      --muted: #9aa4b0;
       --cell: #4ade80;
       --physio: #38bdf8;
       --geo: #f59e0b;
@@ -27,7 +28,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 3.5rem;
+      padding-bottom: 4rem;
     }
 
     header {
@@ -36,28 +37,40 @@
       padding: 1rem 1.25rem;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
     }
 
     header a {
       color: var(--cell);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
     }
 
     header h1 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       text-align: center;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 900px;
       margin: 1.5rem auto;
       padding: 0 1rem;
+    }
+
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
     .tabs {
@@ -69,12 +82,13 @@
 
     .tab-btn {
       flex: 1 1 140px;
-      padding: 0.7rem;
+      padding: 0.7rem 0.8rem;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       border-radius: 8px;
       font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -113,10 +127,11 @@
 
     .badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
       margin-bottom: 0.6rem;
     }
@@ -138,29 +153,62 @@
 
     .card h2 {
       font-size: 1.12rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
-    .key-points {
-      background: #0d1117;
-      border-left: 3px solid var(--cell);
-      padding: 0.75rem 1rem;
-      border-radius: 6px;
+    .summary {
+      color: var(--muted);
       font-size: 0.92rem;
-      margin-top: 0.75rem;
-      color: #c9d1d9;
+      margin-bottom: 0.75rem;
     }
 
-    .card[data-category="physiologie"] .key-points {
+    details {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cell);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .card[data-category="physiologie"] details {
       border-left-color: var(--physio);
     }
 
-    .card[data-category="geologie"] .key-points {
+    .card[data-category="geologie"] details {
       border-left-color: var(--geo);
     }
 
-    .key-points ul {
-      padding-left: 1.1rem;
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--text);
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-content {
+      margin-top: 0.75rem;
+      font-size: 0.91rem;
+      color: #d0d7de;
+    }
+
+    .details-content h3 {
+      font-size: 0.95rem;
+      margin: 0.7rem 0 0.25rem;
+      color: #fff;
+    }
+
+    .details-content ul {
+      padding-left: 1.15rem;
+    }
+
+    .details-content li {
+      margin-bottom: 0.35rem;
     }
   </style>
 </head>
@@ -173,87 +221,183 @@
   </header>
 
   <main class="container">
+    <div class="intro">
+      Programme de <strong>Sciences de la Vie et de la Terre — Première S (Sénégal)</strong>. Appuie sur un onglet pour filtrer par partie, puis ouvre chaque fiche pour lire le cours développé.
+    </div>
+
     <div class="tabs">
-      <button class="tab-btn active" data-filter="all">Tout le programme</button>
+      <button class="tab-btn active" data-filter="all">Tout (7 chapitres)</button>
       <button class="tab-btn" data-filter="cytologie">Biologie cellulaire</button>
       <button class="tab-btn" data-filter="physiologie">Physiologie</button>
       <button class="tab-btn" data-filter="geologie">Géologie</button>
     </div>
 
     <div class="grid">
-      <!-- BIOLOGIE CELLULAIRE -->
+
+      <!-- CHAPITRE 1 -->
       <article class="card" data-category="cytologie">
-        <span class="badge cytologie">Biologie cellulaire</span>
-        <h2>Organisation cellulaire, échanges et division (mitose)</h2>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          Étude de la cellule vivante, des échanges cellulaires, de la mitose et des chromosomes.
-        </p>
-        <div class="key-points">
-          <ul>
-            <li>Structure cellulaire (procaryotes / eucaryotes, cas particuliers des bactéries et virus).</li>
-            <li>Échanges cellulaires (osmose, dialyse, diffusion et transport actif).</li>
-            <li>Mitose : interphase, prophase, métaphase, anaphase, télophase et cycle chromosomique.</li>
-          </ul>
-        </div>
+        <span class="badge cytologie">Biologie cellulaire • Chapitre 1</span>
+        <h2>Organisation de la cellule, bactéries et virus</h2>
+        <p class="summary">Unité structurale et fonctionnelle du vivant, distinction eucaryote / procaryote et cas particuliers.</p>
+        <details open>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Cellule eucaryote et cellule procaryote</h3>
+            <ul>
+              <li><strong>Cellule eucaryote</strong> (animale ou végétale) : présence d'un vrai noyau délimité par une enveloppe nucléaire et d'organites compartimentés (mitochondries, réticulum endoplasmique, appareil de Golgi, chloroplastes chez le végétal).</li>
+              <li><strong>Cellule procaryote</strong> (ex. bactéries) : pas de noyau délimité ; l'ADN (chromosome bactérien + éventuels plasmides) baigne directement dans le cytoplasme.</li>
+            </ul>
+            <h3>2. Cas particuliers : bactéries et virus</h3>
+            <ul>
+              <li><strong>Bactéries</strong> : organismes unicellulaires capables de métabolisme propre et de division (souvent par scissiparité).</li>
+              <li><strong>Virus</strong> : entités acellulaires (matériel génétique ADN ou ARN entouré d'une capside, parfois d'une enveloppe) ; ce sont des parasites intracellulaires obligatoires.</li>
+            </ul>
+          </div>
+        </details>
       </article>
 
+      <!-- CHAPITRE 2 -->
       <article class="card" data-category="cytologie">
-        <span class="badge cytologie">Biologie cellulaire</span>
-        <h2>Les acides nucléiques et la synthèse des protéines</h2>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          ADN, ARN et mécanismes d'expression de l'information génétique.
-        </p>
-        <div class="key-points">
-          <ul>
-            <li>Transcription dans le noyau : formation de l'ARN messager (ARNm) à partir d'un brin d'ADN.</li>
-            <li>Traduction dans le cytoplasme : assemblage des acides aminés grâce aux ribosomes et ARNt.</li>
-          </ul>
-        </div>
+        <span class="badge cytologie">Biologie cellulaire • Chapitre 2</span>
+        <h2>Échanges cellulaires, mitose et synthèse des protéines</h2>
+        <p class="summary">Mouvements d'eau et de solutés, division cellulaire conforme et expression du génome.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Échanges cellulaires</h3>
+            <ul>
+              <li><strong>Osmose</strong> : passage d'eau à travers une membrane semi-perméable du milieu hypotonique (moins concentré en solutés) vers le milieu hypertonique (plus concentré).</li>
+              <li><strong>Diffusion et transport</strong> : diffusion passive selon le gradient de concentration, ou transport actif consommant de l'énergie (ATP) contre le gradient.</li>
+            </ul>
+            <h3>2. La mitose et le cycle cellulaire</h3>
+            <ul>
+              <li><strong>Interphase</strong> (G1, S, G2) : croissance cellulaire et réplication de l'ADN (passage des chromosomes à 1 chromatide à 2 chromatides sœurs).</li>
+              <li><strong>Mitose</strong> : prophase (condensation des chromosomes, disparition de l'enveloppe nucléaire), métaphase (alignement sur la plaque équatoriale), anaphase (séparation et migration des chromatides vers les pôles), télophase (reconstitution des noyaux et cytodiérèse).</li>
+            </ul>
+            <h3>3. Acides nucléiques et synthèse des protéines</h3>
+            <ul>
+              <li><strong>Transcription</strong> (dans le noyau) : synthèse d'un ARN messager (ARNm) complémentaire d'un brin d'ADN matrice (avec U à la place de T).</li>
+              <li><strong>Traduction</strong> (dans le cytoplasme) : lecture de l'ARNm par codons sur les ribosomes et assemblage des acides aminés apportés par les ARNt.</li>
+            </ul>
+          </div>
+        </details>
       </article>
 
-      <!-- PHYSIOLOGIE -->
+      <!-- CHAPITRE 3 -->
       <article class="card" data-category="physiologie">
-        <span class="badge physiologie">Physiologie humaine</span>
-        <h2>Nutrition, digestion et devenir des nutriments</h2>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          Aliments, simplification moléculaire dans le tube digestif, absorption et rations alimentaires.
-        </p>
-        <div class="key-points">
-          <ul>
-            <li>Transformation des aliments en nutriments sous l'action des enzymes digestives.</li>
-            <li>Absorption intestinale (sang et lymphe) et adaptation de la ration alimentaire.</li>
-          </ul>
-        </div>
+        <span class="badge physiologie">Physiologie humaine • Chapitre 3</span>
+        <h2>Aliments, digestion et devenir des nutriments</h2>
+        <p class="summary">Groupes d'aliments, simplification moléculaire enzymatique, absorption et rations alimentaires.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Les aliments et leurs rôles</h3>
+            <ul>
+              <li><strong>Aliments bâtisseurs</strong> : riches en protéines et sels minéraux (construction et renouvellement des tissus).</li>
+              <li><strong>Aliments énergétiques</strong> : glucides et lipides (source d'énergie cellulaire).</li>
+              <li><strong>Aliments fonctionnels / protecteurs</strong> : vitamines, eau, fibres et minéraux.</li>
+            </ul>
+            <h3>2. Digestion et absorption intestinale</h3>
+            <ul>
+              <li><strong>Simplification moléculaire</strong> : hydrolyse progressive des macromolécules (amidon → glucose, protéines → acides aminés, lipides → acides gras + glycérol) sous l'action d'enzymes spécifiques.</li>
+              <li><strong>Absorption</strong> : passage des nutriments à travers la paroi de l'intestin grêle (villosités intestinales) vers le sang (glucose, acides aminés, eau, sels minéraux) et la lymphe (acides gras, glycérol).</li>
+              <li><strong>Ration alimentaire</strong> : quantité d'aliments couvrant les besoins journaliers selon l'âge, le sexe, l'activité physique et l'état physiologique.</li>
+            </ul>
+          </div>
+        </details>
       </article>
 
+      <!-- CHAPITRE 4 -->
       <article class="card" data-category="physiologie">
-        <span class="badge physiologie">Physiologie humaine</span>
+        <span class="badge physiologie">Physiologie humaine • Chapitre 4</span>
         <h2>Libération d'énergie : respiration et fermentation</h2>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          Voies métaboliques permettant la production d'énergie (ATP) à partir des métabolites.
-        </p>
-        <div class="key-points">
-          <ul>
-            <li>Respiration cellulaire : oxydation complète en présence de dioxygène (glycolyse, cycle de Krebs, chaîne respiratoire).</li>
-            <li>Fermentation : dégradation incomplète en anaérobiose avec un rendement énergétique plus faible.</li>
-          </ul>
-        </div>
+        <p class="summary">Voies d'extraction de l'énergie chimique utilisable par la cellule (ATP).</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Respiration cellulaire (en présence de dioxygène)</h3>
+            <ul>
+              <li>Dégradation complète d'un substrat organique (ex. glucose) en présence de O₂ avec rejet de CO₂ et H₂O.</li>
+              <li>Comprend la glycolyse dans le cytoplasme puis les étapes mitochondriales (cycle de Krebs et chaîne respiratoire), avec un rendement élevé en ATP.</li>
+            </ul>
+            <h3>2. Fermentation (en absence de dioxygène)</h3>
+            <ul>
+              <li>Dégradation incomplète du glucose en anaérobiose (ex. fermentation alcoolique : éthanol + CO₂ ; fermentation lactique : acide lactique).</li>
+              <li>Rendement énergétique nettement inférieur à celui de la respiration, car une partie de l'énergie reste piégée dans les molécules organiques produites.</li>
+            </ul>
+          </div>
+        </details>
       </article>
 
-      <!-- GÉOLOGIE -->
+      <!-- CHAPITRE 5 -->
       <article class="card" data-category="geologie">
-        <span class="badge geologie">Géologie • Sénégal</span>
-        <h2>Roches, carte géologique et géologie du Sénégal</h2>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          Roches magmatiques, sédimentaires/résiduelles et métamorphiques, datation et ensembles géologiques du Sénégal.
-        </p>
-        <div class="key-points">
-          <ul>
-            <li>Grands ensembles du Sénégal : bassin sédimentaire côtier (maastrichtien, tertiaire, quaternaire), socle oriental / Kédougou-Kéniéba et formations volcaniques (Cap-Vert).</li>
-            <li>Ressources géologiques (phosphates, calcaires, minerais, matériaux de construction, eau) et principes de datation / paléogéographie.</li>
-          </ul>
-        </div>
+        <span class="badge geologie">Géologie • Chapitre 5</span>
+        <h2>Roches magmatiques, sédimentaires et métamorphiques</h2>
+        <p class="summary">Origine, texture et conditions de formation des grandes familles de roches.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Roches magmatiques</h3>
+            <ul>
+              <li>Proviennent du refroidissement et de la cristallisation d'un magma.</li>
+              <li><strong>Roches plutoniques</strong> (refroidissement lent en profondeur, ex. granite, gabbro : structure grenue, gros cristaux) ; <strong>roches volcaniques</strong> (refroidissement rapide en surface, ex. basalte, andésite : microlitique / verre).</li>
+            </ul>
+            <h3>2. Roches sédimentaires et résiduelles</h3>
+            <ul>
+              <li>Issues de l'altération, de l'érosion, du transport, du dépôt (sédimentation) et de la diagenèse (ex. grès, calcaires, argiles, phosphates, latérites/cuirasses).</li>
+            </ul>
+            <h3>3. Roches métamorphiques</h3>
+            <ul>
+              <li>Résultent de la transformation à l'état solide d'une roche préexistante sous l'effet d'une augmentation de température et/ou de pression (ex. schiste, micaschiste, gneiss, marbre).</li>
+            </ul>
+          </div>
+        </details>
       </article>
+
+      <!-- CHAPITRE 6 -->
+      <article class="card" data-category="geologie">
+        <span class="badge geologie">Géologie • Chapitre 6</span>
+        <h2>Carte géologique, datation et paléogéographie</h2>
+        <p class="summary">Lecture de la carte, chronologie relative/absolue et reconstitution des milieux anciens.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Carte géologique et coupe géologique</h3>
+            <ul>
+              <li>Représente la répartition en surface des terrains géologiques (âges, natures lithologiques, structures : strates horizontales, plis, failles).</li>
+              <li>Permet de réaliser une coupe géologique pour visualiser la géométrie des couches en profondeur.</li>
+            </ul>
+            <h3>2. Principes de datation et reconstitution paléogéographique</h3>
+            <ul>
+              <li><strong>Datation relative</strong> : principes de superposition, de continuité, de recoupement et d'inclusion pour ordonner les événements géologiques.</li>
+              <li><strong>Paléogéographie</strong> : étude des faciès (sédimentaires, paléontologiques) pour reconstituer les anciens milieux de dépôt (marin, continental, lagunaire, transgressions et régressions).</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- CHAPITRE 7 -->
+      <article class="card" data-category="geologie">
+        <span class="badge geologie">Géologie • Chapitre 7</span>
+        <h2>Géologie et ressources géologiques du Sénégal</h2>
+        <p class="summary">Grands ensembles géologiques du territoire et valorisation des ressources naturelles.</p>
+        <details>
+          <summary>▸ Voir le cours développé</summary>
+          <div class="details-content">
+            <h3>1. Grands ensembles géologiques du Sénégal</h3>
+            <ul>
+              <li><strong>Bassin sédimentaire sénégalo-mauritanien</strong> : couvre l'essentiel du pays, avec des formations du Secondaire/Crétacé (ex. Maastrichtien), du Tertiaire (Éocène, calcaire des Mamelles/Cap-Vert, formations phosphatées) et du Quaternaire (sables, cordons littoraux, alluvions, cuirasses).</li>
+              <li><strong>Socle ancien et formations volcaniques</strong> : socle birrimien au Sud-Est (Kédougou-Kéniéba) et manifestations volcaniques (notamment au niveau de la presqu'île du Cap-Vert).</li>
+            </ul>
+            <h3>2. Ressources géologiques du Sénégal</h3>
+            <ul>
+              <li><strong>Ressources minières et matériaux</strong> : phosphates (Thiès / Taïba), calcaires et argiles (cimenterie), sables, latérites, or et métaux dans le socle oriental.</li>
+              <li><strong>Ressources en eau</strong> : nappes superficielles et nappes profondes (ex. nappe du Maastrichtien), à gérer durablement face aux pressions climatiques et démographiques.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
     </div>
   </main>
 
